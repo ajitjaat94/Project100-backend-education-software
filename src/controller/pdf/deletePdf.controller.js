@@ -10,8 +10,8 @@ async function deletePdfApi(req, res) {
         return sendResponce(res, 404, false, "pdf not found");
     };
     //step:2 - delete pdf&image 
-    const publicId = pdfs.pdfPublicId;
-    const thumbnailId = pdfs.thumbnailPublicId;
+    const publicId = pdfDoc.pdfPublicId;
+    const thumbnailId = pdfDoc.thumbnailPublicId;
     //pdf delete in cloudinary
     await cloudinary.uploader.destroy(publicId, { resource_type: "raw" });
     //thumbnail delete in cloudinary
