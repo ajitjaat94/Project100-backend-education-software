@@ -39,7 +39,7 @@ async function sinupApi(req, res) {
     apiKey.apiKey = process.env.BREVO_API_KEY;//first apiKey is variable, sencod apiKey is property
     const tranEmailApi = new sibApiV3Sdk.TransactionalEmailsApi()//emails send auto
     //send email 
-    const verifyLink = `http://localhost:3000/api/v1/verify/email?token=${verificationToken}`;
+    const verifyLink = ` https://project100-backend-education-software.onrender.com/api/v1/verify/email?token=${verificationToken}`;
     await tranEmailApi.sendTransacEmail({
         sender: {
             email: "ajitlife51@gmail.com",
