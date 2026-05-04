@@ -21,7 +21,7 @@ async function updatePdfApi(req, res) {
                 type
             }
         },
-        { new: true }
+        { returnDocument: "before" }
     );
     return sendResponce(res,
         200,

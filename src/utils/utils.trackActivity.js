@@ -1,3 +1,5 @@
+import { userActivity } from "../models/userActivity.models";
+
 export const trackActivity = async (data) => {
     try {
         const { userId, action, exam, subject, year, PdfId } = data;
@@ -10,7 +12,7 @@ export const trackActivity = async (data) => {
         if (year) activityData.year = year;
         if (PdfId) activityData.PdfId = PdfId;
 
-        await UserActivity.create(activityData);
+        await userActivity.create(activityData);
     } catch (error) {
         console.log("tracking error:", error.message)
     }
