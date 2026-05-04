@@ -34,6 +34,7 @@ async function getPdf(req, res) {
     await trackActivity({
         userId: req.userId,
         action: "PDF_OPEN",
+        exam: exam,
     });
     //Step:3 responce send
     return sendResponce(res, 200, true,
