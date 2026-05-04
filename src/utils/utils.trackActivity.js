@@ -1,4 +1,4 @@
-import { userActivity } from "../models/userActivity.models";
+import { userActivity } from "../models/userActivity.models.js";
 
 export const trackActivity = async (data) => {
     try {
