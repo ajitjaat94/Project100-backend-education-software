@@ -35,6 +35,8 @@ async function getPdf(req, res) {
         userId: req.userId,
         action: "PDF_OPEN",
         exam: exam,
+        subject:subject,
+        year:year,
     });
     //Step:3 responce send
     return sendResponce(res, 200, true,

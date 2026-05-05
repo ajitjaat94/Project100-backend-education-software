@@ -21,6 +21,42 @@ async function sinupApi(req, res) {
             "if this email is registred already, please login,"
         )
     };
+
+    //if user already exists but email is not verified 
+    if (isExist.isVerified === false) {
+        //new token
+        const verificationToken = crypto.randomBytes(32).toString("hex");
+        //DB updatePd
+        isExist.verifyToken = verificationToken
+        await isExist.save();
+        //Email send logic
+        const client = sibApiV3Sdk.ApiClient.instance;//brevo main api client take
+        const apiKey = client.authentications["api-key"];//prove authorize brevo
+        apiKey.apiKey = process.env.BREVO_API_KEY;//first apiKey is variable, sencod apiKey is property
+        const tranEmailApi = new sibApiV3Sdk.TransactionalEmailsApi()//emails send auto
+        //send email 
+        const verifyLink = ` https://project100-backend-education-software.onrender.com/api/v1/verify/email?token=${verificationToken}`;
+        await tranEmailApi.sendTransacEmail({
+            sender: {
+                email: "ajitlife51@gmail.com",
+                name: "Your App"
+            },
+            to: [
+                {
+                    email: isExist.email,
+                    name: isExist.username
+                }
+            ],
+            subject: "Verify your email",
+            htmlContent: `
+        <h2> Email verification </h2>
+        <p> Click below to verify your email:</p>
+        <a href="${verifyLink}"> Verify Email</a>`
+        });
+
+
+        return sendResponce(res, 401, false, "verification email resend")
+    };
     //verification token Genrate random string 32 bits
     const verificationToken = crypto.randomBytes(32).toString("hex");
 
@@ -122,7 +158,7 @@ async function loginApi(req, res) {
     //tracking
     await trackActivity({
         userId: userData._id,
-        action:"LOGIN"
+        action: "LOGIN"
     });
 
     res.cookie("refreshToken", refreshToken, {
