@@ -3,7 +3,7 @@ import { asyncHelper } from "../../utils/utils.asyncHandler.js";
 import { sendResponce } from "../../utils/utils.responce.js";
 //-------------------------------------------------------------------------------------
 async function userProfile(req, res) {
-
+    // get user id     
     const userData = await user.findById(req.user.userId);
     if (!userData) {
         return sendResponce(
@@ -38,10 +38,11 @@ async function upadeProfile(req, res) {
             false,
             "Username is required");
     };
+    //profile Update logic
     const userId = req.user.userId
     const filter = { _id: userId };
-    const upadeOdj = { $set: { username } }
-    const userData = await user.findOneAndUpdate(filter, upadeOdj, { new: true });
+    const update = { $set: { username } }
+    const userData = await user.findOneAndUpdate(filter, update, { new: true });
     if (!userData) {
         throw new Error("somthing went wrong while upadating profile")
     };
