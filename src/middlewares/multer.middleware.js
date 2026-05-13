@@ -1,5 +1,7 @@
+//Handle file upload 
 import multer from "multer";
 
+//File store temporarily in ram
 const stroage = multer.memoryStorage();
 //cb = callback function
 const fileFilter = (req, file, cb) => {
