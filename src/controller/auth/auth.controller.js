@@ -9,7 +9,7 @@ import { trackActivity } from "../../utils/utils.trackActivity.js";
 
 //--------------------------------------------------------------------------------------
 //Sinup System
-async function sinupApi(req, res) {
+async function signupApi(req, res) {
 
     const { username, email, password } = req.body
     const isExist = await user.findOne({ email });
@@ -172,7 +172,7 @@ async function loginApi(req, res) {
     })
 }
 
-export const sinup = asyncHelper(sinupApi);
+export const signup = asyncHelper(signupApi);
 export const login = asyncHelper(loginApi);
 
 

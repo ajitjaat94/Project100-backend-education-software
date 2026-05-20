@@ -1,4 +1,5 @@
 import express from "express"
+import cors from "cors"
 import globelErrorHandler from "./middlewares/globelErrorHendler.middlewares.js";
 import cookieParser from "cookie-parser";
 //auth import
@@ -26,6 +27,10 @@ import { updatePdfRoute } from "./routes/pdf/updatePdf.routes.js";
 
 //--------------------------------------------------------------------------------
 const app = express();
+app.use(cors({
+    origin: "http://localhost5173",
+    credentials: true,
+}));
 
 //--------------------------------------------------------------------------------
 app.use(cookieParser());

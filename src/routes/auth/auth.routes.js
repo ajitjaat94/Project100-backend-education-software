@@ -1,16 +1,16 @@
 import express from "express";
-import { sinup, login } from "../../controller/auth/auth.controller.js"
+import { signup, login } from "../../controller/auth/auth.controller.js"
 import { asyncHelper } from "../../utils/utils.asyncHandler.js";
-import { sinupValidate } from "../../validations/auth/sinup.validation.js";
+import { signupValidate } from "../../validations/auth/signup.validation.js";
 import { loginValidation } from "../../validations/auth/login.validation.js";
 import {validatorMiddleware} from "../../middlewares/validation.middleware.js"
 
 
 const authRout = express.Router();
-authRout.post("/sinup",
-    sinupValidate,
+authRout.post("/signup",
+    signupValidate,
     validatorMiddleware,
-    asyncHelper(sinup)
+    asyncHelper(signup)
 );
 
 authRout.post("/login",

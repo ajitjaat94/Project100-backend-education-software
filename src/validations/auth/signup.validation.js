@@ -1,6 +1,6 @@
 import { body } from "express-validator";
 
-export const sinupValidate = [
+export const signupValidate = [
     body('username')
         .trim()
         .notEmpty()
