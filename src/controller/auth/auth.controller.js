@@ -13,7 +13,7 @@ async function signupApi(req, res) {
 
     const { username, email, password } = req.body
     const isExist = await user.findOne({ email });
-    if (isExist || isExist.isVerified === true) {
+    if (isExist) {
         return sendResponce(
             res,
             401,
