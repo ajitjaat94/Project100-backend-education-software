@@ -13,7 +13,7 @@ async function signupApi(req, res) {
 
     const { username, email, password } = req.body
     const isExist = await user.findOne({ email });
-    if (isExist) {
+    if (isExist || isExist.isVerified === true) {
         return sendResponce(
             res,
             401,
@@ -23,7 +23,7 @@ async function signupApi(req, res) {
     };
 
     //if user already exists but email is not verified 
-    if (isExist.isVerified === false) {
+    if (isExist && isExist.isVerified === false) {
         //new token
         const verificationToken = crypto.randomBytes(32).toString("hex");
         //DB updatePd
