@@ -55,7 +55,11 @@ async function signupApi(req, res) {
         });
 
 
-        return sendResponce(res, 401, false, "verification email resend")
+        return sendResponce(
+            res,
+            401,
+            false,
+            "Verification email sent successfully. Please verify your email")
     };
     //verification token Genrate random string 32 bits
     const verificationToken = crypto.randomBytes(32).toString("hex");
@@ -98,7 +102,7 @@ async function signupApi(req, res) {
         res,
         200,
         true,
-        "sinup successfully");
+        "Verification email sent successfully. Please verify your email");
 
 };
 //---------------------------------------------------------------------------------------
