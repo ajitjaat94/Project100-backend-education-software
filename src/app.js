@@ -28,7 +28,7 @@ import { updatePdfRoute } from "./routes/pdf/updatePdf.routes.js";
 //--------------------------------------------------------------------------------
 const app = express();
 app.use(cors({
-    origin: "http://localhost5173",
+    origin: "http://localhost:5173",
     credentials: true,
 }));
 
