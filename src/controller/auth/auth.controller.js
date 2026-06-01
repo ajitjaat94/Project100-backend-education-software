@@ -124,7 +124,7 @@ async function loginApi(req, res) {
             res,
             401,
             false,
-            "please verify email")
+            "Your email is not verified. Signup again to receive a new Verification email")
     };
 
     const isMatch = await bcrypt.compare(password, userData.password);
