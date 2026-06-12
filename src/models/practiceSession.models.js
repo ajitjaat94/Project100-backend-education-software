@@ -4,6 +4,15 @@ const sessionSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         required: true
     },
+
+    title: {
+        type: String,
+        required: true
+    },
+    marks: {
+        type: Number,
+        required: true
+    },
     questions: [
         {
             type: mongoose.Schema.Types.ObjectId,

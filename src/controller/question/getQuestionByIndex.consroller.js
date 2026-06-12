@@ -49,8 +49,14 @@ async function getQuestionsByIndex(req, res) {
         200,
         true,
         {
+            session: {
+                title: session.title,
+                marks: session.marks,
+                totalQuestion: session.questions.length,
+            },
             questionNumber: indexNum + 1,
-            totalQuestion: session.questions.length,
+
+
             data: questionDoc
         }
     )

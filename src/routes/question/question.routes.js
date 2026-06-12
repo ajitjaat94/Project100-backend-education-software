@@ -8,8 +8,8 @@ import { validatorMiddleware } from "../../middlewares/validation.middleware.js"
 
 const questions = express.Router();
 questions.post("/question",
-    verifyMeddleware,
-    authorizeRoles("user"),
+   // verifyMeddleware,
+   // authorizeRoles("user"),
     userQuestionValidation,
     validatorMiddleware,
     asyncHelper(question)

@@ -18,6 +18,7 @@ import { adminQuestionRoute } from "./routes/question/adminQuestionUpload.routes
 import { adminUpdateQuestion } from "./routes/question/adminQuestionUpdate.routes.js";
 import { adminReadQuestionRoute } from "./routes/question/adminReadQuestion.routes.js";
 import { adminQuestionDeleteRoute } from "./routes/question/adminQuestionDelete.routes.js";
+import { preacticeSessionRouter } from "./routes/question/adminCreatePraticeSession.route.js";
 //PDF Routes
 import { adminUploadPdfRoute } from "./routes/pdf/upload.routes.js";
 import { getAllPdfsRoute } from "./routes/pdf/getPdf.routes.js";
@@ -53,6 +54,7 @@ app.use("/api/v1/question/admin", adminQuestionRoute);
 app.use("/api/v1/question/admin", adminUpdateQuestion);
 app.use("/api/v1/question/admin", adminReadQuestionRoute);
 app.use("/api/v1/question/admin", adminQuestionDeleteRoute);
+app.use("/api/v1/question/admin", preacticeSessionRouter);
 
 //PDF Routes 
 app.use("/api/v1/pdf", adminUploadPdfRoute);
