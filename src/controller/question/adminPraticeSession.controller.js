@@ -1,7 +1,7 @@
-import { practiceSession } from "../../models/practiceSession.models";
-import { questions } from "../../models/question.models";
-import { sendResponce } from "../../utils/utils.responce";
-import { asyncHelper } from "../../utils/utils.asyncHandler";
+import { practiceSession } from "../../models/practiceSession.models.js";
+import { questions } from "../../models/question.models.js";
+import { sendResponce } from "../../utils/utils.responce.js";
+import { asyncHelper } from "../../utils/utils.asyncHandler.js";
 
 async function createPracticeSession(req, res) {
     const { title, marks, questionIds } = req.body;
