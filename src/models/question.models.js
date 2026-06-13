@@ -14,7 +14,8 @@ const questionSchema = new mongoose.Schema({
         required: true
     },
     level: {
-        type: String
+        type: String,
+        required:true
     },
 
     option: {

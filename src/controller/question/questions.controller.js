@@ -9,8 +9,12 @@ async function questionApi(req, res) {
     const { category, exam, level } = req.body;
     const user = req.user.userId
     const filter = {};
+
     Object.entries({ category, exam, level }).forEach(([key, value]) => {
-        if (value) filter[key] = value;
+        if (value && value !== "All") {
+            filter[key] = value;
+        }
+        console.log(filter)
     });
 
     //Step:2 - ongoing session resume
