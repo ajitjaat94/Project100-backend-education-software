@@ -36,7 +36,9 @@ async function praticeCardApi(req, res) {
         200,
         true,
         "practice card fetch successfully",
-        cards
+
+        {cards}
+
     );
 }
 

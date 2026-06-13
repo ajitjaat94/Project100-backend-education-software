@@ -14,7 +14,7 @@ async function questionApi(req, res) {
         if (value && value !== "All") {
             filter[key] = value;
         }
-        console.log(filter)
+        //console.log(filter)
     });
 
     //Step:2 - ongoing session resume
