@@ -13,12 +13,14 @@ import { questionRout } from "./routes/question/question.routes.js";
 import { questionByIndex } from "./routes/question/getQuestionByIndex.routes.js";
 import { submitRout } from "./routes/question/submitQuestion.routes.js";
 import { resultRout } from "./routes/question/result.rout.js";
+import { practiceCardRoute } from "./routes/question/practiceCard.route.js";
+
 //Admin Question import
 import { adminQuestionRoute } from "./routes/question/adminQuestionUpload.routes.js";
 import { adminUpdateQuestion } from "./routes/question/adminQuestionUpdate.routes.js";
 import { adminReadQuestionRoute } from "./routes/question/adminReadQuestion.routes.js";
 import { adminQuestionDeleteRoute } from "./routes/question/adminQuestionDelete.routes.js";
-import { preacticeSessionRouter } from "./routes/question/adminCreatePraticeSession.route.js";
+
 //PDF Routes
 import { adminUploadPdfRoute } from "./routes/pdf/upload.routes.js";
 import { getAllPdfsRoute } from "./routes/pdf/getPdf.routes.js";
@@ -48,6 +50,7 @@ app.use("/api/v1/question", questionRout);
 app.use("/api/v1/question", questionByIndex);
 app.use("/api/v1/question", submitRout);
 app.use("/api/v1/question", resultRout);
+app.use("/api/v1/question", practiceCardRoute);
 
 //Admin question Routes
 app.use("/api/v1/question/admin", adminQuestionRoute);
