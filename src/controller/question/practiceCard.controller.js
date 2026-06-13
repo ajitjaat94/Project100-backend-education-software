@@ -8,15 +8,15 @@ async function praticeCardApi(req, res) {
 
     const filter = {};
 
-    if (category) {
+    if (category && category !== "All") {
         filter.category = category;
     }
 
-    if (subject) {
+    if (subject && subject !== "All") {
         filter.subject = subject;
     }
 
-    if (difficulty) {
+    if (difficulty && difficulty !== "All") {
         filter.difficulty = difficulty;
     }
 
