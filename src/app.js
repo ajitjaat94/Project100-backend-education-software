@@ -57,7 +57,6 @@ app.use("/api/v1/question/admin", adminQuestionRoute);
 app.use("/api/v1/question/admin", adminUpdateQuestion);
 app.use("/api/v1/question/admin", adminReadQuestionRoute);
 app.use("/api/v1/question/admin", adminQuestionDeleteRoute);
-app.use("/api/v1/question/admin", preacticeSessionRouter);
 
 //PDF Routes 
 app.use("/api/v1/pdf", adminUploadPdfRoute);
