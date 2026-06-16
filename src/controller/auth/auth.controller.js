@@ -168,7 +168,7 @@ async function loginApi(req, res) {
     res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
         secure: true,
-        samesite: "lax"
+        samesite: "none"
     }).json({
         success: true,
         message: 'login successfully',

@@ -9,6 +9,8 @@ async function refreshApi(req, res) {
 
     //get cookies clint
     const refreshTokenCookie = req.cookies.refreshToken;
+    console.log("refresh",refreshTokenCookie)
+
     if (!refreshTokenCookie) {
         return sendResponce(res,
             401,
