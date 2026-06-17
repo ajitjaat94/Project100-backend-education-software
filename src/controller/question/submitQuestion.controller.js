@@ -2,51 +2,65 @@ import { practiceSession } from "../../models/practiceSession.models.js";
 import { questions } from "../../models/question.models.js";
 import { asyncHelper } from "../../utils/utils.asyncHandler.js";
 import { sendResponce } from "../../utils/utils.responce.js";
+
 //-------------------------------------------------------------------------------------
 async function submitQuestionApi(req, res) {
-    //Step:1 - get sessionId and questionID , selectOption find
-    const { sessionId, questionId, selectOption } = req.body;
+
+    //Step:1 - get sessionId and answers
+    const { sessionId, answers } = req.body;
+
     const session = await practiceSession.findById(sessionId);
 
     if (!session) {
-        return sendResponce(res, 404, false, "session not found")
+        return sendResponce(
+            res,
+            404,
+            false,
+            "session not found"
+        )
     };
 
-    if (!session.questions.includes(questionId)) {
-        return sendResponce(res, 404, false, "Questions not found in session");
-    };
+    //Step:2 - check correct answers
+    let correct = 0;
 
-    //Step:2 - Find correctOption  in DB
-    const question = await questions.findById(questionId);
-    if (!question) {
-        return sendResponce(res, 404, false, "No questions found for the selected criteria")
-    }
-    const isCorrect = selectOption === question.correctOption;
+    session.answers = [];
 
-    //Step:3 - Upade selectedOption  and push data inDB 
-    const matchedAnswer = session.answers.find(
-        a => a.questionId.toString() === questionId
-    )
-    if (matchedAnswer) {
-        matchedAnswer.selectOption = selectOption;
-        matchedAnswer.isCorrect = isCorrect;
-    } else {
+    for (const answer of answers) {
+
+        if (!session.questions.includes(answer.questionId)) {
+            continue;
+        }
+
+        const question = await questions.findById(answer.questionId);
+
+        if (!question) {
+            continue;
+        }
+
+        const isCorrect =
+            question.correctOption === answer.selectOption;
+
+        if (isCorrect) {
+            correct++;
+        }
+
         session.answers.push({
-            questionId,
-            selectOption,
-            isCorrect
-        })
-    };
-    await session.save()
+            questionId: answer.questionId,
+            selectOption: answer.selectOption,
+            isCorrect,
+        });
+
+    }
+
+    //Step:3 - save session
+    await session.save();
+
     sendResponce(
         res,
         200,
         true,
-        "Answer submitted successfully",
-        {
-            correct: isCorrect,
-            correctOption: question.correctOption
-        }
+        "Answers submitted successfully",
+
     )
 }
 
