@@ -15,7 +15,7 @@ const sessionSchema = new mongoose.Schema({
     status: {
         type: String,
         enum: ["ongoing", "completed"],
-        defoult: "ongoing"
+        default: "ongoing"
     },
     //answer store 
     answers: [
