@@ -31,7 +31,8 @@ import { updatePdfRoute } from "./routes/pdf/updatePdf.routes.js";
 //--------------------------------------------------------------------------------
 const app = express();
 app.use(cors({
-    origin: "https://project100-ferntend-ui-education.vercel.app/",
+    origin: ["http://localhost:5173",
+        "https://project100-ferntend-ui-education.vercel.app"],
     credentials: true,
 }));
 
