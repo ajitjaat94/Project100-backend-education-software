@@ -71,8 +71,8 @@ async function refreshApi(req, res) {
     //set cookie
     res.cookie("refreshToken", newRefreshToken, {
         httpOnly: true,
-        secure: false,
-        samesite: "lax"
+        secure: true,
+        samesite: "none"
     }).json({
         success: true,
         accessToken: newAccessToken,
