@@ -111,6 +111,8 @@ async function loginApi(req, res) {
 
     const { email, password } = req.body;
     const userData = await user.findOne({ email }).select("+password");
+    console.log(req.headers.cookie);
+    
     if (!userData) {
         return sendResponce(
             res,
@@ -168,7 +170,7 @@ async function loginApi(req, res) {
     res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
         secure: true,
-        samesite: "none"
+        sameSite: "none"
     }).json({
         success: true,
         message: 'login successfully',

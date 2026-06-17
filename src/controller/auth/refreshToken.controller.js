@@ -9,7 +9,7 @@ async function refreshApi(req, res) {
 
     //get cookies clint
     const refreshTokenCookie = req.cookies.refreshToken;
-    console.log("refresh",refreshTokenCookie)
+    console.log("refresh", refreshTokenCookie)
 
     if (!refreshTokenCookie) {
         return sendResponce(res,
@@ -18,10 +18,13 @@ async function refreshApi(req, res) {
             "Plesae login");
     };
     //verify refresh token 
-    const decode = JWT.verify(
-        refreshTokenCookie,
-        process.env.REFRESH_SECRET
-    );
+    let decode;
+    try {
+        decode = JWT.verify(refreshTokenCookie, process.env.REFRESH_SECRET);
+    } catch (error) {
+        return sendResponce(res, 401, false, "Invalid or expired refresh token, please login again");
+    }
+
     //find user id
     req.userId = decode.userId;
     const userId = req.userId;
@@ -68,11 +71,15 @@ async function refreshApi(req, res) {
     const upadeObj = { $set: { refreshToken: newRefreshTokenHash } };
     //upate
     const refreshTokenUpade = await user.updateOne(filter, upadeObj);
+    if (refreshTokenUpade.modifiedCount === 0) {
+        return sendResponce(res, 500, false, "Failed to update session, please try again");
+    }
+
     //set cookie
     res.cookie("refreshToken", newRefreshToken, {
         httpOnly: true,
         secure: true,
-        samesite: "none"
+        sameSite: "none"
     }).json({
         success: true,
         accessToken: newAccessToken,
