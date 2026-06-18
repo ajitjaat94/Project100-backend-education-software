@@ -5,11 +5,9 @@ export const userSubmitQuestionValidation = [
         .notEmpty()
         .withMessage('Session not found, Please start a new test.'),
 
-    body('questionId')
-        .notEmpty()
-        .withMessage('Question not found'),
+    body('answers')
+        .isArray({ min: 1 })
+        .withMessage('anwer are requird'),
 
-    body('selectOption')
-        .notEmpty()
-        .withMessage('Please select an option')
+
 ]
