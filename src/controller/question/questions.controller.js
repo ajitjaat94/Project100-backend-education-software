@@ -17,20 +17,6 @@ async function questionApi(req, res) {
         //console.log(filter)
     });
 
-    //Step:2 - ongoing session resume
-    const oldSessionIsExist = await practiceSession.findOne(
-        {
-            userId: user,
-            status: "ongoing"
-        }
-    );
-    if (oldSessionIsExist) {
-        return sendResponce(res, 200, true,
-            "Your previous test session is still in progress.",
-            { session: oldSessionIsExist._id }
-        )
-    };
-
     //Step:3 - User who have already attempted the question will not be display
     const oldSessionQuestions = await practiceSession.find(
         { userId: user },
