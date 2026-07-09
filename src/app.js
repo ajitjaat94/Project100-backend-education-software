@@ -29,10 +29,11 @@ import { updatePdfRoute } from "./routes/pdf/updatePdf.routes.js";
 
 
 //--------------------------------------------------------------------------------
+//Permission for cross origin request
 const app = express();
 app.use(cors({
     origin: ["http://localhost:5173",
-        "https://project100-ferntend-ui-education.vercel.app"],
+        "https://education.ajitonix.com"],
     credentials: true,
 }));
 

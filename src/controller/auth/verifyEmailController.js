@@ -1,7 +1,8 @@
 import { user } from "../../models/user.models.js";
 import { asyncHelper } from "../../utils/utils.asyncHandler.js";
 import { sendResponce } from "../../utils/utils.responce.js";
-
+//--------------------------------------------------------------------------
+//Verify email controller
 async function verificationEmailApi(req, res) {
     const verifyToken = req.query.token;
     const verify = await user.findOne({ verifyToken });

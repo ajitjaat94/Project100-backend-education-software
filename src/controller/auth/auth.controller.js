@@ -12,6 +12,7 @@ import { trackActivity } from "../../utils/utils.trackActivity.js";
 async function signupApi(req, res) {
 
     const { username, email, password } = req.body
+    //check user already exist or not
     const isExist = await user.findOne({ email });
     if (isExist && isExist.isVerified === true) {
         return sendResponce(
@@ -54,7 +55,6 @@ async function signupApi(req, res) {
         <a href="${verifyLink}"> Verify Email</a>`
         });
 
-
         return sendResponce(
             res,
             401,
@@ -65,7 +65,7 @@ async function signupApi(req, res) {
     const verificationToken = crypto.randomBytes(32).toString("hex");
 
     const hashpassword = await bcrypt.hash(password, 10);//salt rounds
-
+    //create user in DB
     const userInfo = await user.create({
         verifyToken: verificationToken,
         isVerified: false,
@@ -112,7 +112,7 @@ async function loginApi(req, res) {
     const { email, password } = req.body;
     const userData = await user.findOne({ email }).select("+password");
     console.log(req.headers.cookie);
-    
+
     if (!userData) {
         return sendResponce(
             res,

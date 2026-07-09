@@ -4,12 +4,11 @@ import bcrypt from 'bcryptjs';
 import { asyncHelper } from "../../utils/utils.asyncHandler.js";
 import { sendResponce } from "../../utils/utils.responce.js";
 //-------------------------------------------------------------------------------
-
+//Refresh token controller
 async function refreshApi(req, res) {
 
     //get cookies clint
     const refreshTokenCookie = req.cookies.refreshToken;
-    console.log("refresh", refreshTokenCookie)
 
     if (!refreshTokenCookie) {
         return sendResponce(res,
@@ -27,9 +26,11 @@ async function refreshApi(req, res) {
 
     //find user id
     req.userId = decode.userId;
+    //get user id
     const userId = req.userId;
     //find user id and token
     const userData = await user.findById(userId)
+    //check user and token
     if (!userData || !userData.refreshToken) {
         return sendResponce(
             res,
@@ -39,6 +40,7 @@ async function refreshApi(req, res) {
     };
     // compare token 
     const isMatch = await bcrypt.compare(refreshTokenCookie, userData.refreshToken);
+    //check token match
     if (!isMatch) {
         return sendResponce(
             res,
@@ -66,6 +68,8 @@ async function refreshApi(req, res) {
     );
     //convert new refresh token in hash
     const newRefreshTokenHash = await bcrypt.hash(newRefreshToken, 10);
+
+    //------------------------------------------
     //filter upade  in db new token
     const filter = { _id: userId };
     const upadeObj = { $set: { refreshToken: newRefreshTokenHash } };
@@ -74,6 +78,7 @@ async function refreshApi(req, res) {
     if (refreshTokenUpade.modifiedCount === 0) {
         return sendResponce(res, 500, false, "Failed to update session, please try again");
     }
+    //------------------------------------------------
 
     //set cookie
     res.cookie("refreshToken", newRefreshToken, {
