@@ -2,7 +2,7 @@
   "name": "100-project100",
   "version": "1.0.0",
   "description": "Edutional web app ",
-  "license": "ISC",
+  "license": "MIT",
   "author": "Ajit",
   "type": "module",
   "main": "app.js",
