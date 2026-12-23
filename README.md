@@ -1,4 +1,4 @@
-# Project100 Education · Backend API
+# Education Platform · Backend API
 
 An Express and MongoDB API for an exam-preparation platform. It handles student accounts, practice sessions and results, plus question and PDF management for admins.
 
